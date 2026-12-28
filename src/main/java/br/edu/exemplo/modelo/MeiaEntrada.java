@@ -23,6 +23,7 @@ public class MeiaEntrada extends Ingresso
     // método abstract obrigatório em todas as classes filhas
     // calcular o preço do ingresso conforme o seu tipo
     // usa o método multiply para multiplicar dois objetos BigDecimal
+    // nesse o critério de meia entrada é o valor x 50%
     // é usado pois o BigDecimal é imutável, então é criado um novo
     // usa o método setScale para determinar duas casas depois da vírgula
     // e arredondamento padrão (RoundingMode.HALF_UP)
