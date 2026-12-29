@@ -16,11 +16,17 @@ public class Promocional extends Ingresso
     public BigDecimal calcularPreco()
     {
         // Desconto é (preço base * percentual) / 100
+        // valueOf transforma uma int em um BigDecimal
+        // multiply multiplica
+        // movePointLeft divide por 100
+        // subtract subtrai
+        // setScale arredonda
         // preço final é o preço base - desconto
         BigDecimal percentual = BigDecimal.valueOf(evento.getDescontoPromocionalPercentual());
-        BigDecimal desconto = evento.getPrecoBase().multiply(percentual).movePointLeft(2);
-        return evento.getPrecoBase().subtract(desconto)
-                                    .setScale(2, RoundingMode.HALF_UP);
+        BigDecimal desconto = evento.getPrecoBase().multiply(percentual)
+                                                   .movePointLeft(2);
+        return  evento.getPrecoBase().subtract(desconto)
+                                     .setScale(2, RoundingMode.HALF_UP);
     }
 
     // método abstract obrigatório em todas as classes filhas
