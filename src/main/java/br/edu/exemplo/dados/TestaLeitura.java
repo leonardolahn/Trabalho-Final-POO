@@ -1,6 +1,7 @@
 package br.edu.exemplo.dados;
 
-
+import br.edu.exemplo.modelo.Evento;
+import br.edu.exemplo.servico.CargaInicial;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
@@ -14,7 +15,8 @@ public class TestaLeitura {
     public static void main(String[] args) {
         System.out.println("Iniciando a leitura dos arquivos CSV...");
 
-        try {
+        try 
+        {
             Path caminhoEventos = Path.of("dados/eventos.csv");
             Path caminhoModalidades = Path.of("dados/modalidades_evento.csv");
             Path caminhoVendas = Path.of("dados/vendas.csv");
@@ -34,10 +36,24 @@ public class TestaLeitura {
             System.out.println("\nEventos: \n" + eventos);
             System.out.println("\nModalidades de evento: \n" + modalidades);
 
-        } catch (IOException e) {
+            CargaInicial carga = new CargaInicial();
+            List<Evento> eventosCarregados = carga.carregarEventos(Path.of("dados"));
+
+            System.out.println("\nEventos carregados e validados: " + eventosCarregados.size());
+            for (Evento ev : eventosCarregados)
+            {
+                System.out.println(ev.getId() + " - " + ev.getTitulo()
+                        + " | Desconto: " + ev.getDescontoPromocionalPercentual() + "%"
+                        + " | Cota: " + ev.getLimitePromocional());
+            }
+        } 
+        catch (IOException e) 
+        {
             System.err.println("Ocorreu um erro de I/O ao ler os arquivos CSV: " + e.getMessage());
             e.printStackTrace();
-        } catch (IllegalArgumentException e) {
+        } 
+        catch (IllegalArgumentException e) 
+        {
             System.err.println("Erro na estrutura dos dados (colunas incorretas): " + e.getMessage());
         }
     }
